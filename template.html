@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HSK 5 за 16 недель</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тетрадь ученика — спокойная, точная, без лишнего
+   IDEA: прописи 米字格 и печать-киноварь; HSK 5 — тот же тетрадный язык, обложка цвета туши (тёмно-синяя)
+   COLOUR and TYPE: белая бумага, чёрная тушь, киноварная печать; Golos Text + Noto Serif SC
+   LAYOUT: вкладки сверху, одна рабочая колонка, крупные номера дней на полях */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141313);--ink:light-dark(#1b1a19,#ece8e4);--mut:light-dark(#6d6763,#a39d98);--line:light-dark(#e6e0dc,#34302e);--soft:light-dark(#faf6f4,#1d1b1a);--red:light-dark(#c4231b,#ff6a5c);--redbg:light-dark(#fbe9e7,#3a1d1a);--ok:light-dark(#1d6b4f,#5fd1a3);--okbg:light-dark(#e3f3ec,#163128)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+.hz{font-family:"Noto Serif SC","Songti SC","SimSun",serif}
+header{background:#18213a;color:#fff;padding:22px max(5vw,16px) 0;border-top:8px solid #c4231b}
+header h1{margin:0;font-size:clamp(28px,5vw,44px);line-height:1.05;font-weight:800;text-wrap:balance}
+header h1 span{color:#ff8a7e}
+header p{margin:6px 0 14px;opacity:.85}
+.bar{height:8px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden;max-width:520px}.bar i{display:block;height:100%;background:#ff6a5c}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:16px}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 14px;border-radius:10px 10px 0 0;font-weight:600;min-height:44px}
+nav a.on{background:var(--bg);color:var(--red)}
+main{max-width:980px;margin:0 auto;padding:24px max(4vw,16px) 64px}
+section{display:none}section.on{display:block}
+h2{font-size:28px;line-height:1.1;margin:0 0 6px}h3{font-size:19px;margin:22px 0 8px}
+.mut{color:var(--mut)}
+button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+select,input[type=search],input[type=text],textarea{min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg)}
+textarea{width:100%;min-height:90px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.day{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.num{font-size:44px;font-weight:800;line-height:1;color:var(--red);text-align:right}
+.num small{display:block;font-size:12px;font-weight:600;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border:1px solid var(--line);border-radius:8px;padding:4px 10px;background:var(--soft);cursor:pointer;min-height:0;font-weight:400;text-align:left}
+.chip i{font-style:normal;color:var(--red);font-weight:600;margin-right:6px}.chip b{font-family:"Noto Serif SC",serif;font-size:20px;font-weight:500;margin-right:6px}.chip sup{color:var(--mut)}
+ul.t{padding-left:0;list-style:none;margin:8px 0}ul.t li{padding:4px 0 4px 28px;position:relative}
+ul.t li::before{content:"";position:absolute;left:0;top:9px;width:16px;height:16px;border:1.5px solid var(--red);border-radius:4px}
+.done .num{color:var(--ok)}.done h3{color:var(--mut)}
+.pd{border-top:1px solid var(--line)}.pd>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;min-height:44px}.pd>summary::-webkit-details-marker{display:none}.pd h3{margin:0}.pd .pb{padding:0 0 18px 88px}
+.wk{margin:34px 0 0;font-size:15px;color:var(--mut);font-weight:600}
+.card{width:min(380px,100%);aspect-ratio:1;margin:18px auto;position:relative;border:2px solid var(--red);background:var(--bg);cursor:pointer;display:grid;place-items:center;text-align:center;user-select:none}
+.card svg{position:absolute;inset:0;width:100%;height:100%}
+.card .face{position:relative;padding:16px}
+.big{font-size:clamp(84px,24vw,150px);line-height:1.1}
+.big.long{font-size:clamp(44px,13vw,80px)}
+.py{font-size:24px;color:var(--red);font-weight:600}.ru{font-size:22px}
+.meter{display:flex;gap:4px;justify-content:center;margin:6px 0}.meter i{width:26px;height:6px;border-radius:3px;background:var(--line)}.meter i.f{background:var(--ok)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.opts button{min-height:64px;font-weight:400;font-size:18px}
+.opts button.hzb{font-family:"Noto Serif SC",serif;font-size:28px}.opts button.hzs{font-family:"Noto Serif SC",serif;font-size:21px}
+.opts .good{background:var(--okbg);border-color:var(--ok);opacity:1}.opts .bad{background:var(--redbg);border-color:var(--red);opacity:1}
+.q{text-align:center;margin:18px 0 0}.q .big{font-size:clamp(64px,18vw,110px)}
+table{width:100%;border-collapse:collapse}td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--mut);font-weight:600}td.h{font-family:"Noto Serif SC",serif;font-size:24px;white-space:nowrap;cursor:pointer}td.n{text-align:right}
+ruby.w{cursor:pointer;ruby-position:over;padding:0 1px}ruby.w:hover{color:var(--red)}rt{font:600 .5em/1.2 "Golos Text",sans-serif;color:var(--red)}
+.zh{font-family:"Noto Serif SC","SimSun",serif;font-size:26px;line-height:2.3}.pu{font-family:"Noto Serif SC",serif}.blank{display:inline-block;min-width:1.6em;border-bottom:2px solid var(--red);color:var(--red);text-align:center}
+.zh.plain{line-height:1.7}
+.nopy rt{visibility:hidden}.notr .tr{filter:blur(6px);cursor:pointer;user-select:none}.notr .tr.show{filter:none}
+.tr{color:var(--mut)}
+.gr,.dlg{border:1px solid var(--line);border-radius:14px;padding:4px 18px 14px;margin:16px 0;background:var(--bg)}
+.exl,.lnr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px dashed var(--line);padding:6px 0}
+.lnr{grid-template-columns:110px minmax(0,1fr) auto}.lnr.np{grid-template-columns:minmax(0,1fr) auto}.sp{font-weight:600;color:var(--mut);font-size:14px}
+.snd{min-width:44px;padding:8px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.lc{display:flex;gap:14px;align-items:center;padding:14px;border:1.5px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none}.lc:hover{border-color:var(--red)}
+.lc .ln{font-size:34px;font-weight:800;color:var(--red);min-width:48px;text-align:center}.lc.ok .ln{color:var(--ok)}.lc b{font-size:19px;font-weight:500}
+.tabs button{flex:1 1 auto;padding-inline:10px}
+a{color:var(--red)}a.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);font-weight:600;text-decoration:none}a.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.small{font-size:14px;margin:4px 0}
+.ans,.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:70px;padding:10px;border-radius:12px;margin:10px 0;align-items:center}
+.ans{border:2px dashed var(--red)}.pool{background:var(--soft)}
+.tok{font-family:"Noto Serif SC",serif;font-size:24px;font-weight:500;padding:6px 12px;line-height:2}
+.q2{text-align:center;margin:10px 0}.opts.one{grid-template-columns:minmax(0,1fr)}.opts .sm{font-size:22px}
+.note{background:var(--soft);border-left:4px solid var(--red);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.note.good{border-color:var(--ok);background:var(--okbg)}.note.badn{background:var(--redbg)}
+.chars{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}.hzc{font-family:"Noto Serif SC",serif;font-size:24px;font-weight:500;min-width:48px;padding:4px 8px}.hzc.on{border-color:var(--red);background:var(--redbg)}.hzc.ok{color:var(--ok)}
+.wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}.wbox{position:relative;width:300px;height:300px;flex:none;touch-action:none}.wgrid{position:absolute;inset:0;width:100%;height:100%}#hw{position:relative}
+.winfo{flex:1 1 260px}.wbig{font-size:64px;line-height:1.1}
+.scroll{overflow-x:auto}
+.diff{font-family:"Noto Serif SC",serif;font-size:28px;line-height:1.8;letter-spacing:2px}.diff .g{color:var(--ok)}.diff .m{color:var(--red);text-decoration:underline wavy}.diff .x{color:var(--mut);text-decoration:line-through}
+.hz-in{font-family:"Noto Serif SC",serif;font-size:24px;width:100%}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:14px 0}
+.stat{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--soft)}.stat b{display:block;font-size:34px;line-height:1.1;font-weight:800}.stat span{color:var(--mut);font-size:14px}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);gap:3px;overflow-x:auto;padding:4px 0}.heat i{width:14px;height:14px;border-radius:3px;background:var(--line)}
+.heat i.l1{background:light-dark(#f3b8b2,#5a2722)}.heat i.l2{background:light-dark(#e2685d,#a3392f)}.heat i.l3{background:var(--red)}
+.sec{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--red)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}
+.mic{font-size:20px}.mic.rec{background:var(--red);border-color:var(--red);color:#fff;animation:pulse 1s infinite alternate}
+@keyframes pulse{to{opacity:.6}}
+.dbtn{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:600px){.lnr{grid-template-columns:minmax(0,1fr) auto}.lnr .sp{grid-column:1/-1}.zh{font-size:22px}.day{grid-template-columns:48px minmax(0,1fr);gap:10px}.num{font-size:30px}.pd>summary{grid-template-columns:48px minmax(0,1fr);gap:10px}.pd .pb{padding-left:0}table{font-size:14px}.opts{grid-template-columns:minmax(0,1fr)}.gr,.dlg{padding:4px 12px 12px}}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .25s}.card:active{transform:scale(.98)}}
+@media(prefers-reduced-motion:reduce){.mic.rec{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>HSK 5 <span>за 16 недель</span></h1>
+  <p id="sub">Программа по учебнику HSK标准教程 5上/5下 и тренажёр</p>
+  <div class="bar"><i id="prog" style="width:0"></i></div>
+  <nav id="nav">
+    <a href="#today">Сегодня</a><a href="#lessons">Уроки</a><a href="#plan">План</a><a href="#cards">Карточки</a><a href="#quiz">Тест</a><a href="#exam">Экзамен</a><a href="#dict">Словарь</a><a href="#stats">Прогресс</a>
+  </nav>
+</header>
+<main>
+<section id="today"></section>
+<section id="lessons"><h2>36 уроков HSK 5</h2><p class="mut">В каждом уроке: грамматика с примерами, диалог и текст для чтения с озвучкой, прописи, диктант, говорение с микрофоном, упражнения и слова. Урок засчитан, когда упражнения сделаны на 80% и выше.</p><div class="lgrid" id="lessonList"></div></section>
+<section id="lesson"></section>
+<section id="plan"><h2>112 дней, 16 недель</h2><p class="mut">Каждый урок — 2 дня, три урока в неделю и день повторения. Недели 13–16 — подготовка и пробные экзамены. Нажми на день, чтобы раскрыть.</p><div id="planList"></div></section>
+<section id="cards">
+  <h2>Карточки</h2>
+  <div class="row">
+    <select id="cLes" aria-label="Урок"></select>
+    <select id="cMode" aria-label="Режим"><option value="h">Иероглиф → значение</option><option value="r">Значение → иероглиф</option><option value="a">На слух → значение</option></select>
+    <label class="row" style="gap:6px"><input type="checkbox" id="cPy" style="width:22px;height:22px"> пиньинь на лицевой стороне</label>
+  </div>
+  <div id="cBox"></div>
+</section>
+<section id="quiz">
+  <h2>Тест по словам</h2>
+  <div class="row">
+    <label>Уроки с <select id="qFrom"></select></label><label>по <select id="qTo"></select></label>
+    <select id="qN" aria-label="Число вопросов"><option>10</option><option selected>20</option><option>40</option><option>80</option></select>
+    <label class="row" style="gap:6px"><input type="checkbox" id="qAud" style="width:22px;height:22px"> вопросы на слух</label>
+    <button class="pri" id="qGo">Начать</button>
+  </div>
+  <div id="qBox"></div>
+</section>
+<section id="exam">
+  <h2>Пробный экзамен</h2>
+  <div id="xBox"></div>
+</section>
+<section id="dict">
+  <h2>Словарь</h2>
+  <div class="row"><input type="search" id="dQ" placeholder="Иероглиф, пиньинь или перевод" style="flex:1 1 240px"><select id="dL" aria-label="Урок"></select></div>
+  <p class="mut" id="dCount"></p>
+  <div class="scroll"><table><thead><tr><th>Слово</th><th>Пиньинь</th><th>Перевод</th><th class="n">Урок</th><th class="n">Знание</th></tr></thead><tbody id="dBody"></tbody></table></div>
+  <p class="mut small">★ — слово сверх программы уровня (в учебнике отмечено звёздочкой). Имена и названия в карточки и тесты не попадают.</p>
+</section>
+<section id="stats"></section>
+</main>
+<script src="vendor/hanzi-writer.min.js"></script>
+<script>
+{
+const DATA = /*DATA*/null;
+const KEY = 'hsk5-program-v1';
+let S = {};
+const fresh = () => ({done:{}, srs:{}, ex:{}, wr:{}, dic:{}, spk:{}, rq:{}, act:{}, exams:[]});
+try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = fresh(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+const today = () => ymd(new Date());
+const addDays = n => { const d = new Date(); d.setDate(d.getDate()+n); return ymd(d); };
+const act = () => { const t = today(); S.act[t] = (S.act[t] || 0) + 1; save(); };
+const LES = DATA.lessons, DAYS = DATA.days, BOOKS = DATA.books, COURSE = DATA.course, RUW = DATA.ru;
+const ALLW = [];
+LES.forEach(l => l.words.forEach(w => ALLW.push({h:w[0], p:w[1], r:w[2], f:w[3], l:l.n})));
+const WORDS = ALLW.filter(w => w.f !== 'N');
+const INTERVALS = [0, 1, 2, 4, 8, 16, 32];
+const shuffle = a => { for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+const plain = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[\s'·]/g,'').toLowerCase();
+const hzOnly = s => s.replace(/[^㐀-鿿0-9A-Za-z]/g, '');
+
+let VOICE = null;
+const pickVoice = () => { try { const vs = speechSynthesis.getVoices(); VOICE = vs.find(v => /zh[-_]CN|cmn/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang)) || null; } catch (e) {} };
+try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {}
+function utter(t, rate) { const u = new SpeechSynthesisUtterance(t); u.lang = 'zh-CN'; u.rate = rate || 0.85; if (VOICE) u.voice = VOICE; return u; }
+function say(t, rate) { try { speechSynthesis.cancel(); speechSynthesis.speak(utter(t, rate)); } catch (e) {} }
+function sayAll(arr, rate) { try { speechSynthesis.cancel(); arr.forEach(t => speechSynthesis.speak(utter(t, rate))); } catch (e) {} }
+document.addEventListener('click', e => { const t = e.target.closest('[data-say]'); if (t) say(t.dataset.say); });
+
+const curDay = () => (DAYS.find(d => !S.done[d.day]) || DAYS[DAYS.length-1]).day;
+const unlocked = () => { const c = curDay(); let m = 1; DAYS.forEach(d => { if (d.day <= c && d.lesson) m = Math.max(m, d.lesson); }); return m; };
+const box = h => (S.srs[h] || {}).b || 0;
+const pages = l => { const b = BOOKS[l.book]; return `${esc(b.title)}, стр. ${l.pages[0]}–${l.pages[1]} <span class="mut">(PDF ${l.pages[0]+b.pdfOffset}–${l.pages[1]+b.pdfOffset})</span>`; };
+const chip = w => `<button class="chip" data-say="${esc(w.h || w[0])}"><b>${esc(w.h || w[0])}</b><i>${esc(w.p || w[1])}</i>${esc(w.r || w[2])}${(w.f || w[3]) === '*' ? ' <sup>★</sup>' : ''}</button>`;
+const hzText = t => esc(t).replace(/([一-鿿「」…×]+)/g, '<span class="hz">$1</span>');
+
+// ---------- header, today, plan ----------
+function streak() {
+  let n = 0; const d = new Date();
+  if (!S.act[ymd(d)]) d.setDate(d.getDate()-1);
+  while (S.act[ymd(d)]) { n++; d.setDate(d.getDate()-1); }
+  return n;
+}
+function dayTitle(d) {
+  if (d.type === 'lesson') { const l = LES[d.lesson-1]; return `Урок ${l.n}, день ${d.part} из 2: <span class="hz">${esc(l.zh)}</span>`; }
+  return ({review:'Повторение', exam:'Пробный экзамен', rest:'Отдых'})[d.type] + `, уроки ${d.range[0]}–${d.range[1]}`;
+}
+function dayBody(d) {
+  let h = '';
+  if (d.type === 'lesson') {
+    const l = LES[d.lesson-1];
+    h += `<p class="mut">${esc(l.ru)}</p><p><a class="btn pri" href="#lesson-${l.n}">Открыть урок ${l.n} →</a></p>`;
+    if (d.part === 1) {
+      h += `<p class="mut small">По желанию — ${pages(l)}</p><p><b>Грамматика урока:</b></p><ul>${l.g.map(g => `<li>${hzText(g)}</li>`).join('')}</ul>`;
+      h += `<details><summary>Новые слова (${l.words.length})</summary><div class="chips">${l.words.map(chip).join('')}</div></details>`;
+    }
+  } else if (d.type === 'exam') {
+    h += `<p><a class="btn pri" href="#exam" data-xr="${d.range[0]}-${d.range[1]}">Открыть пробный экзамен →</a></p>`;
+  }
+  h += `<ul class="t">${d.tasks.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+  return h;
+}
+document.addEventListener('click', e => { const a = e.target.closest('[data-xr]'); if (a) { const [lo, hi] = a.dataset.xr.split('-'); XR = [+lo, +hi]; } });
+
+function renderHeader() {
+  const n = Object.keys(S.done).length, known = WORDS.filter(w => box(w.h) >= 3).length;
+  $('prog').style.width = (n / DAYS.length * 100) + '%';
+  const st = streak();
+  $('sub').textContent = `Пройдено дней: ${n} из ${DAYS.length} · выучено слов: ${known} из ${WORDS.length}${st ? ` · серия: ${st} дн. подряд` : ''}`;
+}
+function renderToday() {
+  const d = DAYS[curDay()-1];
+  const due = WORDS.filter(w => w.l <= unlocked() && S.srs[w.h] && S.srs[w.h].d <= today()).length;
+  $('today').innerHTML = `<div class="day ${S.done[d.day] ? 'done' : ''}" style="border:0"><div class="num">${d.day}<small>неделя ${d.week}</small></div><div>
+    <h2>${dayTitle(d)}</h2>${dayBody(d)}
+    <div class="row" style="margin-top:14px">
+      <button id="tCards">Карточки${due ? ` · ${due} на повтор` : ''}</button>
+      <button id="tQuiz">Тест по словам</button>
+      <button id="tDone">${S.done[d.day] ? 'Отменить отметку' : 'День выполнен ✓'}</button>
+    </div>
+    <div class="note">Начинай каждый день с карточек «Повтор»: интервальное повторение держит в памяти все 800+ слов. Нажми на любое слово, чтобы услышать его.</div>
+  </div></div>`;
+  $('tCards').onclick = () => { $('cLes').value = 'due'; location.hash = 'cards'; startCards(); };
+  $('tQuiz').onclick = () => { $('qFrom').value = d.lesson || d.range[0]; $('qTo').value = d.lesson || d.range[1]; location.hash = 'quiz'; startQuiz(); };
+  $('tDone').onclick = () => { if (S.done[d.day]) delete S.done[d.day]; else { S.done[d.day] = today(); act(); } save(); renderAll(); };
+}
+function renderPlan() {
+  let h = '', wk = 0;
+  DAYS.forEach(d => {
+    if (d.week !== wk) { wk = d.week; h += `<p class="wk">Неделя ${wk}</p>`; }
+    h += `<details class="pd ${S.done[d.day] ? 'done' : ''}" ${d.day === curDay() ? 'open' : ''}><summary><span class="num">${d.day}</span><h3>${dayTitle(d)}${S.done[d.day] ? ' ✓' : ''}</h3></summary><div class="pb">${dayBody(d)}<button data-day="${d.day}">${S.done[d.day] ? 'Отменить отметку' : 'Отметить выполненным'}</button></div></details>`;
+  });
+  $('planList').innerHTML = h;
+}
+$('planList').addEventListener('click', e => { const b = e.target.closest('button[data-day]'); if (!b) return; const n = +b.dataset.day; if (S.done[n]) delete S.done[n]; else { S.done[n] = today(); act(); } save(); renderAll(); });
+
+// ---------- cards ----------
+const GRID = `<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="var(--red)" stroke-width=".4" stroke-dasharray="2 2" opacity=".55"><line x1="0" y1="50" x2="100" y2="50"/><line x1="50" y1="0" x2="50" y2="100"/><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></g></svg>`;
+let Q = [], qi = 0, flipped = false;
+function startCards() {
+  const v = $('cLes').value, u = unlocked(), t = today();
+  let pool = v === 'due' ? WORDS.filter(w => w.l <= u) : WORDS.filter(w => w.l === +v);
+  const dueW = pool.filter(w => S.srs[w.h] && S.srs[w.h].d <= t), newW = pool.filter(w => !S.srs[w.h]);
+  Q = shuffle(dueW).concat(v === 'due' ? newW.slice(0, 10) : newW).slice(0, 30); qi = 0; flipped = false; showCard();
+}
+function showCard() {
+  if (!Q.length) { $('cBox').innerHTML = `<div class="note">На сегодня всё повторено. Выбери урок в списке, чтобы учить новые слова.</div>`; return; }
+  if (qi >= Q.length) { $('cBox').innerHTML = `<div class="note"><b>Сессия закончена: ${Q.length} карточек.</b> Слова, которые ты помнишь, вернутся через 1, 2, 4, 8… дней.</div><button class="pri" id="cAgain">Ещё раз</button>`; $('cAgain').onclick = startCards; renderHeader(); return; }
+  const w = Q[qi], m = $('cMode').value, py = $('cPy').checked, long = w.h.length > 2 ? ' long' : '';
+  const front = m === 'h' ? `<div class="hz big${long}">${esc(w.h)}</div>${py ? `<div class="py">${esc(w.p)}</div>` : ''}`
+    : m === 'r' ? `<div class="ru">${esc(w.r)}</div>${py ? `<div class="py">${esc(w.p)}</div>` : ''}<p class="mut">Вспомни и напиши иероглифы</p>`
+    : `<div style="font-size:64px">🔊</div><p class="mut">Слушай и вспомни значение</p>`;
+  const back = `<div class="hz big${long}">${esc(w.h)}</div><div class="py">${esc(w.p)}</div><div class="ru">${esc(w.r)}</div>`;
+  const b = box(w.h);
+  $('cBox').innerHTML = `<p class="mut" style="text-align:center">${qi+1} из ${Q.length} · урок ${w.l}${w.f === '*' ? ' · ★ сверх программы' : ''}</p>
+    <div class="card" id="card" tabindex="0" role="button" aria-label="Перевернуть карточку">${GRID}<div class="face">${flipped ? back : front}</div></div>
+    <div class="meter" title="Уровень знания">${[1,2,3,4,5,6].map(i => `<i class="${i <= b ? 'f' : ''}"></i>`).join('')}</div>
+    <div class="row" style="justify-content:center">${flipped
+      ? `<button id="g0">Не помню</button><button id="g1">Трудно</button><button class="pri" id="g2">Помню</button>`
+      : `<button class="pri" id="flip">Показать ответ</button>`}<button data-say="${esc(w.h)}">🔊 Звук</button></div>
+    <p class="mut small" style="text-align:center">Клавиши: пробел — перевернуть, 1 / 2 / 3 — оценка</p>`;
+  if (m === 'a' && !flipped) say(w.h);
+  const flip = () => { if (!flipped) { flipped = true; say(w.h); showCard(); } };
+  $('card').onclick = flip; if ($('flip')) $('flip').onclick = flip;
+  if (flipped) [0,1,2].forEach(g => $('g'+g).onclick = () => grade(w, g));
+}
+function grade(w, g) {
+  const cur = box(w.h), nb = g === 0 ? 0 : g === 1 ? Math.max(1, cur) : Math.min(6, cur + 1);
+  S.srs[w.h] = {b: nb, d: addDays(INTERVALS[nb])}; act();
+  if (g === 0) Q.push(w);
+  qi++; flipped = false; showCard();
+}
+document.addEventListener('keydown', e => {
+  if (!$('cards').classList.contains('on') || !Q.length || qi >= Q.length || e.target.matches('input,select,textarea')) return;
+  if (e.key === ' ' && !flipped) { e.preventDefault(); flipped = true; say(Q[qi].h); showCard(); }
+  else if (flipped && ['1','2','3'].includes(e.key)) grade(Q[qi], +e.key - 1);
+});
+
+// ---------- word quiz ----------
+let QZ = [], qz = 0, score = 0, wrong = [];
+function startQuiz() {
+  const a = +$('qFrom').value, b = +$('qTo').value, lo = Math.min(a, b), hi = Math.max(a, b);
+  const pool = WORDS.filter(w => w.l >= lo && w.l <= hi);
+  const types = $('qAud').checked ? ['h2r','aud','aud','p2h'] : ['h2r','r2h','p2h','h2r'];
+  QZ = shuffle(pool.slice()).slice(0, +$('qN').value).map(w => {
+    const t = types[Math.floor(Math.random()*types.length)];
+    const near = WORDS.filter(x => x.h !== w.h && x.r !== w.r && x.h.length === w.h.length);
+    const others = shuffle(near.length >= 3 ? near : WORDS.filter(x => x.h !== w.h)).slice(0, 3);
+    return {w, t, opts: shuffle([w, ...others])};
+  });
+  qz = 0; score = 0; wrong = []; showQ();
+}
+function showQ() {
+  if (qz >= QZ.length) {
+    const pct = Math.round(score / QZ.length * 100);
+    $('qBox').innerHTML = `<div class="q"><div class="big" style="color:${pct >= 80 ? 'var(--ok)' : 'var(--red)'}">${pct}%</div><p>${score} из ${QZ.length}. ${pct >= 80 ? 'Отлично, можно идти дальше.' : 'Повтори карточки урока и пройди тест ещё раз.'}</p></div>
+      ${wrong.length ? `<h3>Ошибки — уже отправлены на повтор</h3><div class="chips">${wrong.map(chip).join('')}</div>` : ''}
+      <button class="pri" id="qAgain">Пройти снова</button>`;
+    $('qAgain').onclick = startQuiz; renderHeader(); return;
+  }
+  const {w, t, opts} = QZ[qz];
+  const prompt = {h2r: `<div class="hz big${w.h.length > 2 ? ' long' : ''}">${esc(w.h)}</div><p class="mut">Что это значит?</p>`,
+    r2h: `<div class="ru" style="font-size:26px">${esc(w.r)}</div><p class="mut">Выбери слово</p>`,
+    p2h: `<div class="py" style="font-size:40px">${esc(w.p)}</div><p class="mut">Выбери слово</p>`,
+    aud: `<button class="pri" data-say="${esc(w.h)}" style="font-size:22px">🔊 Прослушать</button><p class="mut">Что значит услышанное слово?</p>`}[t];
+  const isHz = t === 'r2h' || t === 'p2h';
+  $('qBox').innerHTML = `<p class="mut">Вопрос ${qz+1} из ${QZ.length} · верно ${score}</p><div class="q">${prompt}</div>
+    <div class="opts">${opts.map((o, i) => `<button data-i="${i}" class="${isHz ? 'hzb' : ''}">${esc(isHz ? o.h : o.r)}</button>`).join('')}</div><div id="qNext"></div>`;
+  if (t === 'aud') say(w.h);
+  $('qBox').querySelectorAll('.opts button').forEach(b => b.onclick = () => {
+    const o = opts[+b.dataset.i], ok = o.h === w.h;
+    $('qBox').querySelectorAll('.opts button').forEach(x => { x.disabled = true; if (opts[+x.dataset.i].h === w.h) x.classList.add('good'); });
+    if (ok) score++; else { b.classList.add('bad'); wrong.push(w); S.srs[w.h] = {b: 0, d: today()}; }
+    act();
+    $('qNext').innerHTML = `<p style="text-align:center"><span class="hz" style="font-size:28px">${esc(w.h)}</span> ${esc(w.p)} — ${esc(w.r)}</p><div class="row" style="justify-content:center"><button class="pri" id="qN2">Дальше</button></div>`;
+    say(w.h); $('qN2').onclick = () => { qz++; showQ(); }; $('qN2').focus();
+  });
+}
+$('qGo').onclick = startQuiz;
+
+// ---------- dictionary ----------
+function renderDict() {
+  const raw = $('dQ').value.trim(), q = plain(raw), l = $('dL').value;
+  const rows = ALLW.filter(w => (l === 'all' || w.l === +l) && (!q || w.h.includes(raw) || plain(w.p).includes(q) || w.r.toLowerCase().includes(raw.toLowerCase())));
+  $('dCount').textContent = `Слов: ${rows.length}`;
+  $('dBody').innerHTML = rows.slice(0, 400).map(w => `<tr><td class="h" data-say="${esc(w.h)}">${esc(w.h)}${w.f === '*' ? '<sup class="mut">★</sup>' : ''}</td><td>${esc(w.p)}</td><td>${esc(w.r)}</td><td class="n">${w.l}</td><td class="n">${w.f === 'N' ? 'имя' : box(w.h) >= 3 ? '✓' : S.srs[w.h] ? box(w.h) + '/6' : '—'}</td></tr>`).join('')
+    + (rows.length > 400 ? `<tr><td colspan="5" class="mut">Показаны первые 400 — уточни поиск или выбери урок.</td></tr>` : '');
+}
+$('dQ').oninput = renderDict; $('dL').onchange = renderDict;
+
+const lesOpts = LES.map(l => `<option value="${l.n}">Урок ${l.n} · ${esc(l.zh)}</option>`).join('');
+$('cLes').innerHTML = `<option value="due">Повтор: все пройденные уроки</option>` + lesOpts;
+$('qFrom').innerHTML = $('qTo').innerHTML = LES.map(l => `<option>${l.n}</option>`).join('');
+$('dL').innerHTML = `<option value="all">Все уроки</option>` + lesOpts;
+['cLes','cMode','cPy'].forEach(id => $(id).onchange = startCards);
+
+// ---------- lessons ----------
+const rb = s => s.map(([w, p]) => p
+  ? `<ruby class="w" data-say="${esc(w)}"${RUW[w] ? ` title="${esc(RUW[w])}"` : ''}>${esc(w)}<rt>${esc(p)}</rt></ruby>`
+  : (w === '＿' ? '<span class="blank">？</span>' : `<span class="pu">${esc(w)}</span>`)).join('');
+const plainZh = s => s.map(x => x[0]).join('').replace(/＿/g, '');
+const pyOf = s => s.map(x => x[1]).join(' ');
+let LN = 1, LT = 'gram';
+
+function renderLessons() {
+  $('lessonList').innerHTML = LES.map(l => {
+    const sc = S.ex[l.n];
+    return `<a class="lc ${sc >= 80 ? 'ok' : ''}" href="#lesson-${l.n}"><span class="ln">${l.n}</span><span><b class="hz">${esc(l.zh)}</b><br>${esc(l.ru)}<br><small class="mut">${sc != null ? 'Упражнения: ' + sc + '%' : COURSE[l.n-1].texts.length ? 'Не начат' : 'Скоро'}</small></span></a>`;
+  }).join('');
+}
+const TABS = [['gram','Грамматика'],['text','Тексты'],['write','Прописи'],['dict','Диктант'],['speak','Говорение'],['ex','Упражнения'],['words','Слова']];
+function openLesson(n) {
+  LN = n; const l = LES[n-1];
+  stopRec();
+  $('lesson').innerHTML = `<p><a href="#lessons">← Все уроки</a></p>
+    <h2>Урок ${n}: <span class="hz">${esc(l.zh)}</span></h2><p class="mut">${esc(l.ru)}</p>
+    <div class="row tabs" id="lTabs">${TABS.map(([k, t]) => `<button data-t="${k}" class="${k === LT ? 'pri' : ''}">${t}</button>`).join('')}</div>
+    <div class="row" style="margin:10px 0 4px">
+      <label class="row" style="gap:6px"><input type="checkbox" id="lPy" ${S.noPy ? '' : 'checked'} style="width:22px;height:22px"> пиньинь</label>
+      <label class="row" style="gap:6px"><input type="checkbox" id="lTr" ${S.noTr ? '' : 'checked'} style="width:22px;height:22px"> перевод</label>
+    </div>
+    <div id="lBody" class="${S.noPy ? 'nopy' : ''} ${S.noTr ? 'notr' : ''}"></div>
+    <div class="row" style="justify-content:space-between;margin-top:28px">${n > 1 ? `<a href="#lesson-${n-1}">← Урок ${n-1}</a>` : '<span></span>'}${n < LES.length ? `<a href="#lesson-${n+1}">Урок ${n+1} →</a>` : ''}</div>`;
+  $('lTabs').onclick = e => { const b = e.target.closest('button[data-t]'); if (b) { LT = b.dataset.t; openLesson(LN); } };
+  $('lPy').onchange = () => { S.noPy = !$('lPy').checked; save(); $('lBody').classList.toggle('nopy', S.noPy); };
+  $('lTr').onchange = () => { S.noTr = !$('lTr').checked; save(); $('lBody').classList.toggle('notr', S.noTr); };
+  const c = COURSE[n-1], B = $('lBody');
+  if (!c.texts.length && ['gram','text','dict','speak','ex'].includes(LT)) { B.innerHTML = `<div class="note">Материалы этого урока ещё готовятся. Пока доступны слова и прописи.</div>`; return; }
+  const next = (k, t) => `<div class="row"><button class="pri" data-go="${k}">Дальше: ${t} →</button></div>`;
+  if (LT === 'gram') {
+    B.innerHTML = c.grammar.map((g, i) => `<div class="gr"><h3>${i+1}. ${hzText(g.t)}</h3><p>${hzText(g.d)}</p>${g.ex.map(e => `<div class="exl"><div><div class="zh">${rb(e[0])}</div><div class="tr">${esc(e[1])}</div></div><button class="snd" data-say="${esc(plainZh(e[0]))}" aria-label="Прослушать">🔊</button></div>`).join('')}</div>`).join('') + next('text', 'тексты');
+  } else if (LT === 'text') {
+    B.innerHTML = `<p class="mut">Нажми на слово — услышишь его, наведи — увидишь перевод. Сначала слушай, потом читай вслух. Выключи пиньинь, когда будешь готов.</p>`
+      + c.texts.map((t, i) => `<div class="dlg"><div class="row" style="justify-content:space-between"><h3>${t.kind === 'read' ? 'Текст для чтения' : 'Диалог'}. ${esc(t.t)}</h3><button data-play="${i}">▶ Прослушать весь</button></div>${t.lines.map(x => `<div class="lnr ${x[0] ? '' : 'np'}">${x[0] ? `<span class="sp">${esc(x[0])}</span>` : ''}<div><div class="zh">${rb(x[1])}</div><div class="tr">${esc(x[2])}</div></div><button class="snd" data-say="${esc(plainZh(x[1]))}" aria-label="Прослушать">🔊</button></div>`).join('')}
+        ${t.q.length ? `<h3>Вопросы к тексту</h3><div id="rq${i}"></div>` : ''}</div>`).join('') + next('write', 'прописи');
+    B.querySelectorAll('[data-play]').forEach(b => b.onclick = () => sayAll(c.texts[+b.dataset.play].lines.map(x => plainZh(x[1]))));
+    c.texts.forEach((t, i) => t.q.length && renderRQ(n, i));
+  } else if (LT === 'write') renderWrite(n);
+  else if (LT === 'dict') renderDictation(n);
+  else if (LT === 'speak') renderSpeak(n);
+  else if (LT === 'ex') { B.innerHTML = `<div id="exBox"></div>`; startEx(n); }
+  else {
+    B.innerHTML = `<p class="mut">${l.words.length} слов. ★ — сверх программы уровня.</p><div class="chips">${l.words.map(chip).join('')}</div>
+      <div class="row"><button class="pri" id="lCards">Учить карточками</button><button id="lQuiz">Тест по словам</button></div><p class="mut small">По желанию — ${pages(l)}</p>`;
+    $('lCards').onclick = () => { $('cLes').value = String(n); location.hash = 'cards'; startCards(); };
+    $('lQuiz').onclick = () => { $('qFrom').value = n; $('qTo').value = n; location.hash = 'quiz'; startQuiz(); };
+  }
+  B.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { LT = b.dataset.go; openLesson(LN); scrollTo(0, 0); });
+}
+document.addEventListener('click', e => { if (e.target.closest('.notr .tr')) e.target.closest('.tr').classList.toggle('show'); });
+
+function renderRQ(n, i) {
+  const t = COURSE[n-1].texts[i], el = $('rq' + i), key = n + '-' + i;
+  el.innerHTML = t.q.map((q, k) => {
+    const order = shuffle(q.o.map((_, j) => j));
+    return `<div class="exl" style="grid-template-columns:minmax(0,1fr)"><div><div class="zh">${k+1}. ${rb(q.s)}</div><div class="tr">${esc(q.ru)}</div>
+      <div class="opts" data-q="${k}">${order.map(j => `<button class="hzs" data-j="${j}">${esc(q.o[j])}</button>`).join('')}</div></div></div>`;
+  }).join('');
+  el.querySelectorAll('.opts').forEach(o => o.onclick = e => {
+    const b = e.target.closest('button[data-j]'); if (!b || b.disabled) return;
+    o.querySelectorAll('button').forEach(x => { x.disabled = true; if (x.dataset.j === '0') x.classList.add('good'); });
+    if (b.dataset.j !== '0') b.classList.add('bad');
+    S.rq[key] = S.rq[key] || {}; S.rq[key][o.dataset.q] = b.dataset.j === '0' ? 1 : 0; act();
+  });
+}
+
+// ---------- прописи ----------
+let HW = null, WC = 0;
+const STROKES = {};
+const loadChar = (ch, ok, bad) => {
+  const f = 'strokes/L' + String(LN).padStart(2, '0') + '.json';
+  (STROKES[f] || (STROKES[f] = fetch(f).then(r => { if (!r.ok) throw 0; return r.json(); })))
+    .then(all => { if (all[ch]) ok(all[ch]); else bad(); }).catch(() => { delete STROKES[f]; bad(); });
+};
+function renderWrite(n) {
+  const chars = COURSE[n-1].chars, B = $('lBody');
+  if (typeof HanziWriter === 'undefined') { B.innerHTML = '<div class="note">Не удалось загрузить модуль прописей. Обнови страницу.</div>'; return; }
+  if (!chars.length) { B.innerHTML = '<div class="note">В этом уроке нет новых иероглифов.</div>'; return; }
+  if (WC >= chars.length) WC = 0;
+  const okN = chars.filter(c => S.wr[c[0]]).length;
+  B.innerHTML = `<p class="mut">Новые иероглифы урока: ${chars.length}, написано без ошибок: ${okN}. Сначала посмотри порядок черт, потом пиши сам мышкой или пальцем. После двух ошибок подряд появится подсказка.</p>
+    <div class="chars">${chars.map((c, i) => `<button class="hzc ${i === WC ? 'on' : ''} ${S.wr[c[0]] ? 'ok' : ''}" data-c="${i}">${esc(c[0])}</button>`).join('')}</div>
+    <div class="wrap"><div class="wbox"><svg class="wgrid" viewBox="0 0 100 100" aria-hidden="true"><rect x="0.5" y="0.5" width="99" height="99" fill="none" stroke="var(--red)" stroke-width="1"/><g stroke="var(--red)" stroke-width=".4" stroke-dasharray="2 2" opacity=".55"><line x1="0" y1="50" x2="100" y2="50"/><line x1="50" y1="0" x2="50" y2="100"/><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></g></svg><div id="hw"></div></div>
+    <div class="winfo"><div class="hz wbig">${esc(chars[WC][0])}</div><div class="py">${esc(chars[WC][2])}</div><div>в слове <span class="hz" style="font-size:22px">${esc(chars[WC][1])}</span> — ${esc(chars[WC][3])}</div><p class="mut" id="wStat">Черт: …</p>
+      <div class="row"><button class="pri" id="wAnim">▶ Порядок черт</button><button id="wStep">По одной черте</button><button id="wQuiz">✍ Напиши сам</button></div>
+      <label class="row" style="gap:6px;margin-top:8px"><input type="checkbox" id="wOut" ${S.wNoOut ? '' : 'checked'} style="width:22px;height:22px"> показывать контур, когда пишу</label>
+      <div id="wMsg"></div>
+      <div class="row" style="margin-top:10px"><button id="wPrev">← Предыдущий</button><button id="wNext">Следующий →</button></div></div></div>`;
+  B.querySelector('.chars').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { WC = +b.dataset.c; renderWrite(n); } };
+  const hbox = $('hw'), size = Math.min(300, hbox.parentElement.parentElement.clientWidth || 300);
+  hbox.parentElement.style.width = hbox.parentElement.style.height = size + 'px';
+  const ink = getComputedStyle(document.body).color, ch = chars[WC][0];
+  HW = HanziWriter.create(hbox, ch, {width: size, height: size, padding: 14, showOutline: true, showCharacter: false,
+    strokeColor: ink, radicalColor: '#c4231b', outlineColor: 'rgba(128,128,128,.35)', drawingColor: ink, highlightColor: '#2f9e6e',
+    strokeAnimationSpeed: 0.9, delayBetweenStrokes: 350, drawingWidth: 22, charDataLoader: loadChar,
+    onLoadCharDataSuccess: d => { $('wStat').textContent = 'Черт: ' + d.strokes.length + (d.radStrokes ? ' · ключ выделен красным' : ''); HW.animateCharacter(); say(ch); },
+    onLoadCharDataError: () => { $('wStat').textContent = 'Нет данных о чертах для этого иероглифа.'; }});
+  const msg = t => { $('wMsg').innerHTML = t; };
+  $('wAnim').onclick = () => { msg(''); HW.cancelQuiz(); HW.hideCharacter(); HW.animateCharacter(); };
+  $('wStep').onclick = async () => {
+    msg(''); HW.cancelQuiz(); await HW.hideCharacter();
+    const d = await HanziWriter.loadCharacterData(ch, {charDataLoader: loadChar});
+    for (let i = 0; i < d.strokes.length; i++) { msg(`Черта ${i+1} из ${d.strokes.length}`); await HW.animateStroke(i); await new Promise(r => setTimeout(r, 600)); }
+    msg('Готово. Теперь попробуй написать сам.');
+  };
+  $('wQuiz').onclick = () => {
+    msg('<span class="mut">Пиши черты по порядку: сверху вниз, слева направо.</span>');
+    if ($('wOut').checked) HW.showOutline(); else HW.hideOutline();
+    HW.hideCharacter(); HW.quiz({showHintAfterMisses: 2, highlightOnComplete: true, leniency: 1.2,
+      onComplete: r => {
+        const ok = r.totalMistakes <= 2; act();
+        if (ok) { S.wr[ch] = 1; save(); B.querySelector(`[data-c="${WC}"]`).classList.add('ok'); }
+        msg(`<div class="note ${ok ? 'good' : 'badn'}"><b>${ok ? 'Отлично!' : 'Получилось, но с ошибками.'}</b> Ошибок: ${r.totalMistakes}. ${ok ? 'Переходи к следующему.' : 'Посмотри порядок черт и напиши ещё раз.'}</div>`);
+        HW.showOutline();
+      }});
+  };
+  $('wOut').onchange = () => { S.wNoOut = !$('wOut').checked; save(); };
+  $('wPrev').onclick = () => { WC = (WC - 1 + chars.length) % chars.length; renderWrite(n); };
+  $('wNext').onclick = () => { WC = (WC + 1) % chars.length; renderWrite(n); };
+}
+
+// ---------- сравнение строк (для диктанта и говорения) ----------
+function align(target, got) {
+  // LCS по символам: какие символы цели совпали, какие лишние в ответе
+  const a = [...target], b = [...got], m = a.length, k = b.length;
+  const T = Array.from({length: m + 1}, () => new Array(k + 1).fill(0));
+  for (let i = m - 1; i >= 0; i--) for (let j = k - 1; j >= 0; j--) T[i][j] = a[i] === b[j] ? T[i+1][j+1] + 1 : Math.max(T[i+1][j], T[i][j+1]);
+  const out = []; let i = 0, j = 0;
+  while (i < m || j < k) {
+    if (i < m && j < k && a[i] === b[j]) { out.push(['g', a[i]]); i++; j++; }
+    else if (j < k && (i >= m || T[i][j+1] >= T[i+1][j])) { out.push(['x', b[j]]); j++; }
+    else { out.push(['m', a[i]]); i++; }
+  }
+  return {pct: m ? Math.round(T[0][0] / Math.max(m, k) * 100) : 0, html: out.map(([c, ch]) => `<span class="${c}">${esc(ch)}</span>`).join('')};
+}
+const lessonSentences = n => { const c = COURSE[n-1]; return [...c.texts.flatMap(t => t.lines.map(x => ({s: x[1], ru: x[2]}))), ...c.grammar.flatMap(g => g.ex.map(e => ({s: e[0], ru: e[1]})))]; };
+
+// ---------- диктант ----------
+let DQ = [], di = 0, dsum = 0;
+function renderDictation(n) {
+  const B = $('lBody');
+  B.innerHTML = `<p class="mut">Слушай фразу и записывай её иероглифами (китайская раскладка) или пиньинем без тонов. Можно слушать сколько угодно раз и медленнее. Пиньинь и перевод скрыты до проверки.</p>
+    <div class="row"><label>Фраз: <select id="dN"><option>5</option><option selected>8</option><option>12</option></select></label><button class="pri" id="dGo">Начать диктант</button></div><div id="dBox"></div>`;
+  $('dGo').onclick = () => {
+    const pool = lessonSentences(n).filter(x => hzOnly(plainZh(x.s)).length <= 22);
+    DQ = shuffle(pool).slice(0, +$('dN').value); di = 0; dsum = 0; showDict(n);
+  };
+  $('dGo').click();
+}
+function showDict(n) {
+  const el = $('dBox'); if (!el) return;
+  if (di >= DQ.length) {
+    const pct = Math.round(dsum / DQ.length); S.dic[n] = Math.max(S.dic[n] || 0, pct); save();
+    el.innerHTML = `<div class="q"><div class="big" style="color:${pct >= 80 ? 'var(--ok)' : 'var(--red)'}">${pct}%</div><p>Средняя точность диктанта. ${pct >= 80 ? 'Отлично!' : 'Перечитай тексты урока и попробуй ещё раз.'}</p></div><div class="row" style="justify-content:center"><button class="pri" id="dAgain">Ещё раз</button></div>`;
+    $('dAgain').onclick = () => $('dGo').click(); return;
+  }
+  const it = DQ[di], text = plainZh(it.s);
+  el.innerHTML = `<p class="mut">Фраза ${di+1} из ${DQ.length}</p>
+    <div class="row"><button class="pri" id="dPlay">🔊 Прослушать</button><button id="dSlow">🐢 Медленно</button></div>
+    <p><input type="text" id="dIn" class="hz-in" lang="zh-CN" autocomplete="off" placeholder="Напиши, что услышал"></p>
+    <div class="row"><button class="pri" id="dChk">Проверить</button></div><div id="dFb"></div>`;
+  $('dPlay').onclick = () => say(text); $('dSlow').onclick = () => say(text, 0.55);
+  say(text); setTimeout(() => $('dIn') && $('dIn').focus(), 50);
+  $('dIn').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) $('dChk').click(); };
+  $('dChk').onclick = () => {
+    const raw = $('dIn').value.trim(); if (!raw) return;
+    let r;
+    if (/[a-z]/i.test(raw) && !/[一-鿿]/.test(raw)) {
+      const want = plain(it.s.filter(x => x[1]).map(x => x[1]).join('')), got = plain(raw);
+      r = align(want, got); r.html = `<span style="font-family:inherit;letter-spacing:0">${r.html}</span>`;
+    } else r = align(hzOnly(text), hzOnly(raw));
+    dsum += r.pct; act(); $('dChk').disabled = true; $('dIn').disabled = true;
+    $('dFb').innerHTML = `<div class="note ${r.pct >= 80 ? 'good' : 'badn'}"><b>Точность: ${r.pct}%</b><div class="diff">${r.html}</div><span class="mut small">Зелёное — верно, красное — пропущено, зачёркнутое — лишнее.</span>
+      <div class="zh">${rb(it.s)}</div><div>${esc(it.ru)}</div></div><div class="row" style="justify-content:center"><button class="pri" id="dNext">Дальше</button></div>`;
+    $('dNext').onclick = () => { di++; showDict(n); }; $('dNext').focus();
+  };
+}
+
+// ---------- говорение ----------
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let REC = null;
+function stopRec() { try { if (REC) REC.abort(); } catch (e) {} REC = null; }
+function renderSpeak(n) {
+  const B = $('lBody'), c = COURSE[n-1];
+  const lines = c.texts.flatMap((t, ti) => t.lines.map((x, li) => ({s: x[1], ru: x[2], sp: x[0], k: `${n}-${ti}-${li}`})));
+  B.innerHTML = (SR ? `<p class="mut">Нажми 🔊, послушай, потом нажми 🎤 и прочитай фразу вслух. Браузер распознает речь и покажет, какие иероглифы получились. Нужно разрешить доступ к микрофону.</p>`
+      : `<div class="note badn">Этот браузер не умеет распознавать речь. Открой сайт в Chrome или Edge (компьютер или Android). Пока можно тренироваться так: слушай фразу и повторяй вслух.</div>`)
+    + `<p class="mut small">Распознавание иногда пишет другой иероглиф с тем же звучанием (他/她, 在/再) — это не ошибка произношения. Средний балл урока: <b id="spAvg">${spAvg(n)}</b></p>`
+    + lines.map((x, i) => `<div class="lnr np"><div><div class="zh">${rb(x.s)}</div><div class="tr">${esc(x.ru)}</div><div id="sr${i}">${S.spk[x.k] != null ? `<span class="mut small">Лучший результат: ${S.spk[x.k]}%</span>` : ''}</div></div>
+      <div class="dbtn"><button class="snd" data-say="${esc(plainZh(x.s))}" aria-label="Прослушать">🔊</button>${SR ? `<button class="snd mic" data-mic="${i}" aria-label="Сказать">🎤</button>` : ''}</div></div>`).join('');
+  B.querySelectorAll('[data-mic]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.mic, x = lines[i], target = hzOnly(plainZh(x.s)), out = $('sr' + i);
+    if (REC) { stopRec(); B.querySelectorAll('.mic').forEach(m => m.classList.remove('rec')); return; }
+    speechSynthesis.cancel();
+    REC = new SR(); REC.lang = 'zh-CN'; REC.interimResults = false; REC.maxAlternatives = 5;
+    b.classList.add('rec'); out.innerHTML = '<span class="mut">Говори…</span>';
+    REC.onresult = e => {
+      const alts = [...e.results[0]].map(a => a.transcript);
+      let best = null; alts.forEach(a => { const r = align(target, hzOnly(a)); if (!best || r.pct > best.pct) best = Object.assign(r, {heard: a}); });
+      S.spk[x.k] = Math.max(S.spk[x.k] || 0, best.pct); act();
+      out.innerHTML = `<div class="note ${best.pct >= 80 ? 'good' : 'badn'}"><b>${best.pct}%</b> · распознано: <span class="hz">${esc(best.heard)}</span><div class="diff" style="font-size:22px">${best.html}</div></div>`;
+      $('spAvg').textContent = spAvg(n);
+    };
+    REC.onerror = e => { out.innerHTML = `<span class="mut">${e.error === 'not-allowed' ? 'Нет доступа к микрофону — разреши его в настройках браузера.' : e.error === 'no-speech' ? 'Ничего не услышал. Попробуй ещё раз, говори громче.' : 'Не получилось распознать (' + esc(e.error) + ').'}</span>`; };
+    REC.onend = () => { b.classList.remove('rec'); REC = null; };
+    try { REC.start(); } catch (e) { b.classList.remove('rec'); REC = null; }
+  });
+}
+function spAvg(n) {
+  const v = Object.entries(S.spk).filter(([k]) => k.startsWith(n + '-')).map(([, x]) => x);
+  return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) + '%' : '—';
+}
+
+// ---------- упражнения урока ----------
+let EX = [], ei = 0, escore = 0;
+function startEx(n) {
+  const c = COURSE[n-1], lines = c.texts.flatMap(t => t.lines);
+  const items = [...c.order.map(o => ({k: 'order', ...o})), ...c.fill.map(f => ({k: 'fill', ...f}))];
+  const pick = shuffle(lines.slice());
+  pick.slice(0, 3).forEach(l => items.push({k: 'tr', l}));
+  pick.slice(3, 6).forEach(l => items.push({k: 'aud', l}));
+  EX = shuffle(items); ei = 0; escore = 0; showEx(n);
+}
+function exOpts(n, l, field) {
+  const all = COURSE.flatMap(c => c.texts.flatMap(t => t.lines));
+  const own = COURSE[n-1].texts.flatMap(t => t.lines);
+  const key = x => field === 'ru' ? x[2] : plainZh(x[1]);
+  const others = shuffle(own.filter(x => key(x) !== key(l))).concat(shuffle(all.filter(x => key(x) !== key(l))));
+  const res = [l]; for (const o of others) { if (res.length === 4) break; if (!res.some(r => key(r) === key(o))) res.push(o); }
+  return shuffle(res);
+}
+function orderTask(box, it, head, showPy, done) {
+  const toks = it.s.filter(x => x[1]);
+  let pool = shuffle(toks.map((_, i) => i)), ans = [];
+  if (pool.every((v, i) => v === i) && pool.length > 1) pool.reverse();
+  const tk = i => showPy ? rb([toks[i]]) : esc(toks[i][0]);
+  const draw = () => {
+    box.innerHTML = `${head}<h3>Составь предложение${it.ru && showPy ? `: «${esc(it.ru)}»` : ''}</h3>
+      <div class="ans">${ans.map((i, k) => `<button class="tok" data-a="${k}">${tk(i)}</button>`).join('') || '<span class="mut">Нажимай на слова по порядку</span>'}</div>
+      <div class="pool">${pool.map((i, k) => `<button class="tok" data-p="${k}">${tk(i)}</button>`).join('')}</div>
+      <div class="row" style="justify-content:center"><button class="pri" id="chk" ${pool.length ? 'disabled' : ''}>Проверить</button></div><div class="fb"></div>`;
+    box.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { ans.push(pool.splice(+b.dataset.p, 1)[0]); draw(); });
+    box.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { pool.push(ans.splice(+b.dataset.a, 1)[0]); draw(); });
+    $('chk').onclick = () => {
+      const got = ans.map(i => toks[i][0]).join(' '), want = toks.map(x => x[0]).join(' ');
+      const ok = got === want || (it.alt && got === it.alt);
+      box.querySelectorAll('.tok').forEach(b => b.disabled = true); $('chk').disabled = true;
+      done(ok, `<div class="zh">${rb(it.s)}</div><div>${esc(it.ru)}</div>`, plainZh(it.s));
+    };
+  };
+  draw();
+}
+function showEx(n) {
+  const box = $('exBox'); if (!box) return;
+  if (ei >= EX.length) {
+    const pct = Math.round(escore / EX.length * 100);
+    S.ex[n] = Math.max(S.ex[n] || 0, pct); save(); renderLessons();
+    box.innerHTML = `<div class="q"><div class="big" style="color:${pct >= 80 ? 'var(--ok)' : 'var(--red)'}">${pct}%</div><p>${escore} из ${EX.length}. ${pct >= 80 ? 'Отлично! Урок усвоен.' : 'Перечитай грамматику и тексты и пройди упражнения ещё раз.'}</p></div>
+      <div class="row" style="justify-content:center"><button class="pri" id="exAgain">Ещё раз</button>${n < LES.length ? `<a class="btn" href="#lesson-${n+1}">Следующий урок →</a>` : ''}</div>`;
+    $('exAgain').onclick = () => startEx(n); return;
+  }
+  const it = EX[ei], head = `<p class="mut">Задание ${ei+1} из ${EX.length} · верно ${escore}</p>`;
+  const done = (ok, html, speak) => {
+    if (ok) escore++; act();
+    if (speak) say(speak);
+    box.querySelector('.fb').innerHTML = `<div class="note ${ok ? 'good' : 'badn'}"><b>${ok ? 'Верно!' : 'Ошибка.'}</b> ${html}</div><div class="row" style="justify-content:center"><button class="pri" id="exNext">Дальше</button></div>`;
+    $('exNext').onclick = () => { ei++; showEx(n); }; $('exNext').focus();
+  };
+  if (it.k === 'order') orderTask(box, it, head, true, done);
+  else if (it.k === 'fill') {
+    const opts = shuffle(it.o.slice());
+    box.innerHTML = `${head}<h3>Вставь пропущенное слово: «${esc(it.ru)}»</h3><div class="zh q2">${rb(it.s)}</div>
+      <div class="opts">${opts.map(o => `<button class="hzb" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb"></div>`;
+    box.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+      const ok = b.dataset.o === it.a;
+      box.querySelectorAll('[data-o]').forEach(x => { x.disabled = true; if (x.dataset.o === it.a) x.classList.add('good'); });
+      if (!ok) b.classList.add('bad');
+      done(ok, `Правильно: <span class="hz" style="font-size:22px">${esc(it.a)}</span> — ${esc(it.ru)}`, plainZh(it.s.map(x => x[0] === '＿' ? [it.a, ''] : x)));
+    });
+  } else {
+    const l = it.l, isTr = it.k === 'tr', opts = exOpts(n, l, isTr ? 'ru' : 'zh');
+    box.innerHTML = `${head}<h3>${isTr ? 'Выбери перевод' : 'Прослушай и выбери услышанную фразу'}</h3>
+      ${isTr ? `<div class="zh q2">${rb(l[1])}</div>` : `<div class="row" style="justify-content:center"><button class="pri" data-say="${esc(plainZh(l[1]))}">🔊 Прослушать ещё раз</button></div>`}
+      <div class="opts one">${opts.map((o, i) => `<button data-i="${i}" class="${isTr ? '' : 'hzs'}">${esc(isTr ? o[2] : plainZh(o[1]))}</button>`).join('')}</div><div class="fb"></div>`;
+    if (!isTr) say(plainZh(l[1]));
+    box.querySelectorAll('[data-i]').forEach(b => b.onclick = () => {
+      const ok = opts[+b.dataset.i] === l;
+      box.querySelectorAll('[data-i]').forEach(x => { x.disabled = true; if (opts[+x.dataset.i] === l) x.classList.add('good'); });
+      if (!ok) b.classList.add('bad');
+      done(ok, `<div class="zh">${rb(l[1])}</div><div>${esc(l[2])}</div>`);
+    });
+  }
+}
+
+// ---------- пробный экзамен ----------
+let XR = null, XM = null;
+const READY = () => COURSE.filter(c => c.texts.length).map(c => c.n);
+function renderExamSetup() {
+  const r = READY(), lo = XR ? XR[0] : 1, hi = XR ? XR[1] : (r.length ? Math.max(...r) : 1);
+  const opt = v => LES.map(l => `<option ${l.n === v ? 'selected' : ''}>${l.n}</option>`).join('');
+  const hist = S.exams.slice(-8).reverse();
+  $('xBox').innerHTML = `<p>Экзамен в формате HSK 5: три части — <b>аудирование</b>, <b>чтение</b> и <b>письмо</b>. Каждая часть — до 100 баллов, всего 300. Порог сдачи настоящего HSK 5 — 180 баллов.</p>
+    <ul><li><b>Аудирование:</b> фраза на слух → выбери, что услышал; текст на слух → ответь на вопрос. Текст не показывается.</li><li><b>Чтение:</b> вставь слово в пропуск; прочитай текст и ответь на вопросы.</li><li><b>Письмо:</b> составь предложение из слов.</li></ul>
+    <p class="mut">На экзамене нет пиньиня и перевода. Таймер показывает время; на настоящем HSK 5 — около 125 минут на 100 вопросов, плюс сочинение.</p>
+    <div class="row"><label>Уроки с <select id="xFrom">${opt(lo)}</select></label><label>по <select id="xTo">${opt(hi)}</select></label>
+      <select id="xSize"><option value="s">Короткий (≈20 вопросов)</option><option value="m" selected>Средний (≈40 вопросов)</option><option value="l">Длинный (≈60 вопросов)</option></select>
+      <button class="pri" id="xGo">Начать экзамен</button></div>
+    ${hist.length ? `<h3>История</h3><div class="scroll"><table><thead><tr><th>Дата</th><th>Уроки</th><th class="n">Аудир.</th><th class="n">Чтение</th><th class="n">Письмо</th><th class="n">Всего</th></tr></thead><tbody>${hist.map(x => `<tr><td>${esc(x.d)}</td><td>${x.lo}–${x.hi}</td><td class="n">${x.p[0]}</td><td class="n">${x.p[1]}</td><td class="n">${x.p[2]}</td><td class="n"><b style="color:${x.t >= 180 ? 'var(--ok)' : 'var(--red)'}">${x.t}</b></td></tr>`).join('')}</tbody></table></div>` : ''}`;
+  $('xGo').onclick = () => { const a = +$('xFrom').value, b = +$('xTo').value; startExam(Math.min(a, b), Math.max(a, b), $('xSize').value); };
+}
+function startExam(lo, hi, size) {
+  const cs = COURSE.filter(c => c.n >= lo && c.n <= hi && c.texts.length);
+  if (!cs.length) { alert('В этих уроках пока нет материалов.'); return; }
+  const k = {s: 1, m: 2, l: 3}[size];
+  const lines = shuffle(cs.flatMap(c => c.texts.flatMap(t => t.lines.map(x => x[1]))));
+  const passages = shuffle(cs.flatMap(c => c.texts.filter(t => t.q.length)));
+  const half = Math.ceil(passages.length / 2);
+  const lp = passages.slice(0, Math.max(1, Math.min(half, 2 * k))), rp = passages.slice(lp.length, lp.length + 2 * k);
+  const items = [];
+  lines.slice(0, 5 * k).forEach(s => {
+    const others = shuffle(lines.filter(x => plainZh(x) !== plainZh(s))).slice(0, 3);
+    items.push({sec: 0, k: 'hear', s, opts: shuffle([s, ...others])});
+  });
+  lp.forEach(p => p.q.slice(0, 2).forEach(q => items.push({sec: 0, k: 'lq', p, q})));
+  shuffle(cs.flatMap(c => c.fill)).slice(0, 4 * k).forEach(f => items.push({sec: 1, k: 'fill', f}));
+  rp.forEach(p => p.q.forEach(q => items.push({sec: 1, k: 'rq', p, q})));
+  shuffle(cs.flatMap(c => c.order)).slice(0, 4 * k).forEach(o => items.push({sec: 2, k: 'order', o}));
+  items.forEach(it => { if (it.q) it.ord = shuffle(it.q.o.map((_, j) => j)); });
+  XM = {lo, hi, items, i: 0, right: [0, 0, 0], total: [0, 0, 0], wrong: [], t0: Date.now(), lastP: null};
+  items.forEach(it => XM.total[it.sec]++);
+  clearInterval(XM.tick); XM.tick = setInterval(() => { const el = $('xTime'); if (el) el.textContent = fmtT(Date.now() - XM.t0); }, 1000);
+  showX();
+}
+const fmtT = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const SEC = ['Аудирование · 听力', 'Чтение · 阅读', 'Письмо · 书写'];
+function showX() {
+  const el = $('xBox'), X = XM;
+  if (X.i >= X.items.length) return finishX();
+  const it = X.items[X.i];
+  const head = `<div class="row" style="justify-content:space-between"><span class="sec">${SEC[it.sec]}</span><span class="mut">Вопрос ${X.i+1} из ${X.items.length} · <span class="timer" id="xTime">${fmtT(Date.now() - X.t0)}</span></span></div>`;
+  const next = (ok, explain) => {
+    if (ok) X.right[it.sec]++; else X.wrong.push({sec: it.sec, html: explain});
+    act();
+    el.querySelector('.fb').innerHTML = `<div class="note ${ok ? 'good' : 'badn'}"><b>${ok ? 'Верно' : 'Неверно'}</b> ${explain}</div><div class="row" style="justify-content:center"><button class="pri" id="xNext">Дальше</button></div>`;
+    $('xNext').onclick = () => { X.i++; showX(); }; $('xNext').focus();
+  };
+  const choice = (opts, correct, cls, explain) => {
+    el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+      const ok = +b.dataset.k === correct;
+      el.querySelectorAll('[data-k]').forEach(x => { x.disabled = true; if (+x.dataset.k === correct) x.classList.add('good'); });
+      if (!ok) b.classList.add('bad');
+      next(ok, explain);
+    });
+  };
+  if (it.k === 'hear') {
+    const ci = it.opts.indexOf(it.s);
+    el.innerHTML = `${head}<h3>Прослушай фразу и выбери, что прозвучало</h3><div class="row"><button class="pri" data-say="${esc(plainZh(it.s))}">🔊 Прослушать</button></div>
+      <div class="opts one">${it.opts.map((o, k) => `<button class="hzs" data-k="${k}">${esc(plainZh(o))}</button>`).join('')}</div><div class="fb"></div>`;
+    say(plainZh(it.s)); choice(it.opts, ci, '', `<div class="zh plain">${rb(it.s)}</div>`);
+  } else if (it.k === 'lq' || it.k === 'rq') {
+    const text = it.p.lines.map(x => plainZh(x[1])).join('');
+    const ci = it.ord.indexOf(0);
+    el.innerHTML = `${head}<h3>${it.k === 'lq' ? 'Прослушай текст и ответь на вопрос' : 'Прочитай текст и ответь на вопрос'}</h3>
+      ${it.k === 'lq' ? `<div class="row"><button class="pri" id="xPlay">🔊 Прослушать текст</button><button id="xStop">■ Стоп</button></div>` : `<div class="note"><div class="zh plain" style="font-size:22px">${esc(text)}</div></div>`}
+      <p class="zh plain" style="font-size:24px">${esc(plainZh(it.q.s))}</p>
+      <div class="opts">${it.ord.map((j, k) => `<button class="hzs" data-k="${k}">${esc(it.q.o[j])}</button>`).join('')}</div><div class="fb"></div>`;
+    if (it.k === 'lq') {
+      const play = () => sayAll(it.p.lines.map(x => plainZh(x[1])), 0.9);
+      $('xPlay').onclick = play; $('xStop').onclick = () => speechSynthesis.cancel();
+      if (X.lastP !== it.p) { X.lastP = it.p; play(); }
+    }
+    choice(null, ci, '', `Ответ: <span class="hz">${esc(it.q.o[0])}</span>. ${esc(it.q.ru)}<details><summary>Текст</summary><div class="zh">${rb(it.p.lines.flatMap(x => x[1]))}</div></details>`);
+  } else if (it.k === 'fill') {
+    const opts = shuffle(it.f.o.slice()), ci = opts.indexOf(it.f.a);
+    el.innerHTML = `${head}<h3>Выбери слово для пропуска</h3><div class="zh plain q2" style="font-size:26px">${it.f.s.map(x => x[0] === '＿' ? '<span class="blank">？</span>' : esc(x[0])).join('')}</div>
+      <div class="opts">${opts.map((o, k) => `<button class="hzb" data-k="${k}">${esc(o)}</button>`).join('')}</div><div class="fb"></div>`;
+    choice(opts, ci, '', `<div class="zh">${rb(it.f.s.map(x => x[0] === '＿' ? [it.f.a, ''] : x))}</div><div>${esc(it.f.ru)}</div>`);
+  } else {
+    el.innerHTML = `<div id="xOrd"></div>`;
+    orderTask($('xOrd'), it.o, head, false, (ok, html) => next(ok, html));
+  }
+}
+function finishX() {
+  const X = XM; clearInterval(X.tick); speechSynthesis.cancel();
+  const p = [0, 1, 2].map(s => X.total[s] ? Math.round(X.right[s] / X.total[s] * 100) : 0), t = p[0] + p[1] + p[2];
+  S.exams.push({d: today(), lo: X.lo, hi: X.hi, p, t, min: Math.round((Date.now() - X.t0) / 60000)}); act(); save();
+  $('xBox').innerHTML = `<div class="q"><div class="big" style="color:${t >= 180 ? 'var(--ok)' : 'var(--red)'}">${t}</div><p>баллов из 300 · ${t >= 180 ? 'экзамен сдан' : 'пока ниже порога 180'} · время ${fmtT(Date.now() - X.t0)}</p></div>
+    <div class="stats">${SEC.map((s, i) => `<div class="stat"><b>${p[i]}</b><span>${s}: ${X.right[i]} из ${X.total[i]}</span></div>`).join('')}</div>
+    ${X.wrong.length ? `<h3>Ошибки (${X.wrong.length})</h3>${X.wrong.map(w => `<div class="note badn"><span class="sec">${SEC[w.sec]}</span><br>${w.html}</div>`).join('')}` : '<p>Ни одной ошибки!</p>'}
+    <div class="row"><button class="pri" id="xBack">К настройкам экзамена</button></div>`;
+  $('xBack').onclick = () => { XM = null; renderExamSetup(); };
+}
+
+// ---------- прогресс и перенос ----------
+function renderStats() {
+  const known = WORDS.filter(w => box(w.h) >= 3).length, learning = WORDS.filter(w => S.srs[w.h] && box(w.h) < 3).length;
+  const chars = COURSE.flatMap(c => c.chars).length, wr = Object.keys(S.wr).length;
+  const exs = Object.values(S.ex), exAvg = exs.length ? Math.round(exs.reduce((a, b) => a + b, 0) / exs.length) : 0;
+  const best = S.exams.length ? Math.max(...S.exams.map(x => x.t)) : null;
+  const end = new Date(), start = new Date(); start.setDate(end.getDate() - 7 * 16 + 1); start.setDate(start.getDate() - start.getDay());
+  let cells = ''; const d = new Date(start);
+  while (d <= end) { const v = S.act[ymd(d)] || 0; cells += `<i class="${v >= 60 ? 'l3' : v >= 20 ? 'l2' : v ? 'l1' : ''}" title="${ymd(d)}: ${v}"></i>`; d.setDate(d.getDate() + 1); }
+  $('stats').innerHTML = `<h2>Прогресс</h2>
+    <div class="stats">
+      <div class="stat"><b>${Object.keys(S.done).length}<small class="mut" style="font-size:16px"> / ${DAYS.length}</small></b><span>дней плана выполнено</span></div>
+      <div class="stat"><b>${streak()}</b><span>дней подряд с занятиями</span></div>
+      <div class="stat"><b>${known}</b><span>слов выучено (из ${WORDS.length})</span></div>
+      <div class="stat"><b>${learning}</b><span>слов в процессе</span></div>
+      <div class="stat"><b>${wr}<small class="mut" style="font-size:16px"> / ${chars}</small></b><span>иероглифов написано</span></div>
+      <div class="stat"><b>${exAvg}%</b><span>средний балл упражнений (${exs.length} ур.)</span></div>
+      <div class="stat"><b>${best ?? '—'}</b><span>лучший пробный экзамен</span></div>
+    </div>
+    <h3>Активность за 16 недель</h3><div class="heat" aria-label="Календарь активности">${cells}</div>
+    <h3>Перенос прогресса на другое устройство</h3>
+    <p>Прогресс хранится только в этом браузере. Чтобы продолжить на телефоне или другом компьютере, сохрани файл здесь и загрузи его там. Делай так время от времени и для резервной копии.</p>
+    <div class="row"><button class="pri" id="pDown">⬇ Скачать файл прогресса</button><button id="pCopy">Скопировать код</button></div>
+    <p class="mut small" id="pMsg"></p>
+    <h3>Загрузить прогресс</h3>
+    <div class="row"><label class="btn" style="cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:10px;font-weight:600">📂 Выбрать файл<input type="file" id="pFile" accept=".json,application/json" hidden></label></div>
+    <p>или вставь код:</p><textarea id="pCode" placeholder="Код прогресса"></textarea>
+    <div class="row" style="margin-top:8px"><button id="pLoad">Загрузить из кода</button></div>
+    <div class="note badn">Загрузка заменяет весь прогресс в этом браузере на прогресс из файла.</div>`;
+  const dump = () => JSON.stringify({app: 'hsk5', v: 1, saved: new Date().toISOString(), S});
+  $('pDown').onclick = () => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([dump()], {type: 'application/json'}));
+    a.download = `hsk5-progress-${today()}.json`; document.body.appendChild(a); a.click(); a.remove();
+    $('pMsg').textContent = 'Файл сохранён в «Загрузки».';
+  };
+  $('pCopy').onclick = async () => {
+    const code = btoa(unescape(encodeURIComponent(dump())));
+    try { await navigator.clipboard.writeText(code); $('pMsg').textContent = 'Код скопирован. Вставь его на другом устройстве в поле ниже.'; }
+    catch (e) { $('pCode').value = code; $('pCode').select(); $('pMsg').textContent = 'Скопируй код из поля ниже.'; }
+  };
+  const load = txt => {
+    try {
+      let o; try { o = JSON.parse(txt); } catch (e) { o = JSON.parse(decodeURIComponent(escape(atob(txt.trim())))); }
+      if (!o || o.app !== 'hsk5' || !o.S) throw 0;
+      if (!confirm(`Заменить прогресс в этом браузере прогрессом от ${new Date(o.saved).toLocaleString('ru')}?`)) return;
+      S = Object.assign(fresh(), o.S); save(); renderAll(); $('pMsg').textContent = 'Прогресс загружен.';
+    } catch (e) { alert('Не похоже на файл или код прогресса HSK 5.'); }
+  };
+  $('pFile').onchange = e => { const f = e.target.files[0]; if (f) f.text().then(load); };
+  $('pLoad').onclick = () => { if ($('pCode').value.trim()) load($('pCode').value); };
+}
+
+function renderAll() { renderHeader(); renderToday(); renderPlan(); renderDict(); renderLessons(); if ($('stats').classList.contains('on')) renderStats(); }
+function route() {
+  const id = (location.hash || '#today').slice(1), m = /^lesson-(\d+)$/.exec(id);
+  const ok = m && +m[1] >= 1 && +m[1] <= LES.length ? 'lesson' : ['today','lessons','plan','cards','quiz','exam','dict','stats'].includes(id) ? id : 'today';
+  document.querySelectorAll('main section').forEach(s => s.classList.toggle('on', s.id === ok));
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + (ok === 'lesson' ? 'lessons' : ok)));
+  if (ok !== 'lesson') stopRec();
+  if (ok === 'lesson') { if (+m[1] !== LN) { LT = 'gram'; WC = 0; } openLesson(+m[1]); scrollTo(0, 0); }
+  if (ok === 'cards' && !Q.length) startCards();
+  if (ok === 'quiz' && !QZ.length) { const d = DAYS[curDay()-1]; $('qFrom').value = d.lesson || d.range[0]; $('qTo').value = d.lesson || d.range[1]; }
+  if (ok === 'exam' && !XM) renderExamSetup();
+  if (ok === 'stats') renderStats();
+}
+window.addEventListener('hashchange', route);
+renderAll(); route();
+}
+</script>
+</body>
+</html>
